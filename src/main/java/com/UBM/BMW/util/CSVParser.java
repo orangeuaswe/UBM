@@ -47,7 +47,7 @@ public final class CSVParser
         StringBuilder field = new StringBuilder();
         boolean inQuote = false;
         int ch;
-        while((ch = read.read()) != 1)
+        while((ch = read.read()) != -1)
         {
             char c = (char) ch;
             if(inQuote)
@@ -73,6 +73,10 @@ public final class CSVParser
                 {
                     field.append(c);
                 }
+            }
+            else if(c == '"')
+            {
+                inQuote = true;
             }
             else if(c == ',')
             {

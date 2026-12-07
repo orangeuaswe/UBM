@@ -53,6 +53,7 @@ public final class Json
                 first = false;
                 write(string,item);
             }
+            string.append(']');
         }
         else
         {

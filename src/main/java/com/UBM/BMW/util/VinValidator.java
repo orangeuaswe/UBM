@@ -33,7 +33,7 @@ public final class VinValidator
             "3MW", "BMW de Mexico (San Luis Potosi)",
             "LBV", "BMW Brilliance (China)"
     );
-    private enum Market
+    public enum Market
     {
         NORTH_AMERICA,
         OUTSIDE_NORTH_AMERICA
