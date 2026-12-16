@@ -4,7 +4,7 @@ public record EngineResolution(String chassisCode, String engineCode, String con
 {
     public EngineResolution(String chassisCode, String engineCode, String confidence, String source, String note)
     {
-        this(chassisCode, engineCode, confidence, source, note, null, null, null, null)
+        this(chassisCode, engineCode, confidence, source, note, null, null, null, null);
     }
     public boolean engineResolved()
     {

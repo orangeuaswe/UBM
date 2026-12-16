@@ -138,7 +138,7 @@ public final class ModelNames
                 || base.matches("i[x\\d].*") //i3, i4m50
                 || base.matches("1m|mcoupe|mroadster")
                 || base.matches("[bd]\\d|xb7|xd\\d") //ALPINA models
-                || base.matches("activehybrid(x)?\\d|hydrogen7)"); //Activehybrid models and elusive hydrogen7
+                || base.matches("activehybrid(x)?\\d|hydrogen7"); //Activehybrid models and elusive hydrogen7
     }
 
     private static List<String> tokens(String model) //lowercasesm and splits on anything that isn't a letter or number. ex: xdrive40i becomes xdrive + 40i
