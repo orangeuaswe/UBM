@@ -37,6 +37,33 @@ public final class WatchlistMatcher
                 return false;
             }
         }
-        if(watchlist.yearFrom() != null && )
+        if(watchlist.yearFrom() != null && (facts.modelYear() == null || facts.modelYear() < watchlist.yearFrom()))
+        {
+            return false;
+        }
+        if(watchlist.yearTo() != null && (facts.modelYear() == null || facts.modelYear() > watchlist.yearTo()))
+        {
+            return false;
+        }
+        if(watchlist.maxPrice() != null && (facts.price() == null || facts.price().compareTo(watchlist.maxPrice()) > 0))
+        {
+            return false;
+        }
+        if(watchlist.maxMileage() != null && (facts.mileage() == null || facts.mileage()> watchlist.maxMileage()))
+        {
+            return false;
+        }
+        if(!watchlist.optionsOfInterest().isEmpty())
+        {
+            Set<String> actual = facts.optionCodes() == null ? Set.of() : facts.optionCodes().stream().map(code -> code.toUpperCase(Locale.ROOT)).collect(Collectors.toSet());
+            for(String wanted : watchlist.optionsOfInterest())
+            {
+                if(!actual.contains(wanted.toUpperCase(Locale.ROOT)))
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
